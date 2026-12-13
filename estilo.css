@@ -1,3 +1,6 @@
+/* =========================================
+   1. VARIABLES Y RESET BASE
+   ========================================= */
 :root {
   --color-primario: #0B2545;
   --color-secundario: #134074;
@@ -30,14 +33,155 @@ body {
   overflow-x: hidden;
 }
 
-.site-header {
-  background-color: var(--color-secundario);
+/* =========================================
+   2. SELECTORES ORDENADOS ALFABÉTICAMENTE
+   ========================================= */
+.banner-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.btn-banner {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  padding: 0.7rem 1.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-telefono {
+  background-color: var(--color-acento);
+  color: var(--color-primario);
+  user-select: all;
+}
+
+.btn-wa {
+  background-color: rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
-  border-bottom: 4px solid var(--color-celeste);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-wa:active {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+.card {
+  background: var(--color-tarjeta);
+  border-radius: var(--radio);
+  padding: 1.85rem;
+  border: 1px solid var(--color-borde);
+  scroll-margin-top: 95px;
+}
+
+.card h2,
+.cardig h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card h2::before {
+  content: "";
+  width: 6px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--color-celeste), var(--color-acento));
+  flex-shrink: 0;
+}
+
+.card-contacto {
+  background: linear-gradient(165deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color: #FFFFFF;
+  border: 2px solid var(--color-celeste);
+}
+
+.card-contacto h2 {
+  color: #FFFFFF;
+}
+
+.card-escuela {
+  background: linear-gradient(165deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color: #FFFFFF;
+  border: 2px solid var(--color-celeste);
+}
+
+.columna-derecha {
+  grid-area: derecha;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.columna-izquierda {
+  grid-area: izquierda;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.contacto-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.contacto-contenido p {
+  font-size: 1.04rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 55ch;
+}
+
+.contenedor-principal {
+  max-width: 1400px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-areas: "izquierda derecha";
+  grid-template-columns: minmax(0, 9fr) minmax(350px, 3fr);
+  gap: 2rem;
+  align-items: start;
+  background-color: #f7f4f4;
+}
+
+.contenido-texto p {
+  font-size: 1.06rem;
+  margin-bottom: 1rem;
+  color: var(--color-texto);
+  text-align: justify;
+}
+
+.contenido-texto p:last-child {
+  margin-bottom: 0;
+}
+
+.divisor-escuela {
+  border: 0;
+  height: 1.2px;
+  background: rgba(140, 208, 245, 0.35);
+  margin: 1.15rem 0;
+}
+
+#donde-estamos iframe {
+  width: 100%;
+  height: 360px;
+  border-radius: 12px;
+  display: block;
 }
 
 .header-inner {
@@ -50,13 +194,22 @@ body {
   gap: 1.25rem;
 }
 
-#titulopag {
+.hueco-contenido {
+  min-height: 220px;
+  width: 100%;
+}
+
+.hueco-horarios {
+  min-height: 180px;
+  width: 100%;
+}
+
+.ig-subtitulo {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-celeste);
+  margin-bottom: 1rem;
 }
 
 .main-nav {
@@ -78,90 +231,19 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-@media (hover: hover) {
-  .main-nav a:hover {
-    background-color: var(--color-celeste);
-    color: var(--color-primario);
-  }
-}
-
 .main-nav a:active {
   background-color: var(--color-celeste);
   color: var(--color-primario);
 }
 
-.contenedor-principal {
-  max-width: 1400px;
-  margin: 2rem auto 3rem;
-  padding: 0 1.5rem;
-  display: grid;
-  grid-template-areas: "izquierda derecha";
-  grid-template-columns: minmax(0, 9fr) minmax(350px, 3fr);
-  gap: 2rem;
-  align-items: start;
-  background-color: #f7f4f4
-}
-
-.columna-izquierda {
-  grid-area: izquierda;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  min-width: 0;
-}
-
-.card {
-  background: var(--color-tarjeta);
-  border-radius: var(--radio);
-  padding: 1.85rem;
-  border: 1px solid var(--color-borde);
-  scroll-margin-top: 95px;
-}
-
-.card h2, .cardig h3{
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--color-primario);
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.card h2::before {
-  content: "";
-  width: 6px;
-  height: 24px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--color-celeste), var(--color-acento));
-  flex-shrink: 0;
-}
-
-.hueco-contenido {
-  min-height: 220px;
-  width: 100%;
-}
-
-.columna-derecha {
-  grid-area: derecha;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  min-width: 0;
-}
-
-.card-escuela {
-  background: linear-gradient(165deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+.site-header {
+  background-color: var(--color-secundario);
   color: #FFFFFF;
-  border: 2px solid var(--color-celeste);
-}
-
-.divisor-escuela {
-  border: 0;
-  height: 1.2px;
-  background: rgba(140, 208, 245, 0.35);
-  margin: 1.15rem 0;
+  border-bottom: 4px solid var(--color-celeste);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.22);
 }
 
 .titulo-horarios {
@@ -175,27 +257,65 @@ body {
   gap: 0.45rem;
 }
 
-.hueco-horarios {
-  min-height: 180px;
-  width: 100%;
+#titulopag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+  padding-left: 0.9rem;
 }
 
-.ig-subtitulo {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-celeste);
-  margin-bottom: 1rem;
+.ubicacion-texto {
+  font-weight: 700;
+  color: var(--color-secundario);
+  margin-bottom: 0.85rem;
+}
+
+/* =========================================
+   3. MEDIA QUERIES (Orden de cascada)
+   ========================================= */
+@media (hover: hover) {
+  .btn-wa:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .main-nav a:hover {
+    background-color: var(--color-celeste);
+    color: var(--color-primario);
+  }
 }
 
 /* 1150px o menos (Portátil pequeño / Tablet horizontal) */
-
 @media (max-width: 1150px) {
+  .columna-derecha {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+    gap: 1.5rem;
+  }
+
+  .contenedor-principal {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "izquierda"
+      "derecha";
+    gap: 1.75rem;
+  }
+
   .header-inner {
     flex-direction: column;
     align-items: flex-start;
     padding: 0.9rem 1.1rem;
     gap: 0.85rem;
+  }
+
+  .main-nav {
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    justify-content: center;
+    gap: 0.4rem;
   }
 
   .site-header {
@@ -206,30 +326,6 @@ body {
     font-size: 1.8rem;
     text-align: center;
   }
-
-  .main-nav {
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    justify-content: center;
-    gap: 0.4rem;
-  }
-
-  .main-nav a{
-        padding-left: 0;
-  }
-  .contenedor-principal {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "izquierda"
-      "derecha";
-    gap: 1.75rem;
-  }
-
-  .columna-derecha {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: start;
-    gap: 1.5rem;
-  }
 }
 
 /* 900px o menos (Tablet vertical) — Se acumula con lo de 1150px */
@@ -237,12 +333,24 @@ body {
   .card {
     scroll-margin-top: 20px;
   }
-
-
 }
 
 /* 720px o menos (Móvil) — Se acumula con lo de 1150px y 900px */
 @media (max-width: 720px) {
+  .card {
+    padding: 1.35rem;
+    border-radius: 14px;
+  }
+
+  .card h2 {
+    font-size: 1.25rem;
+  }
+
+  .columna-derecha {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
   .contenedor-principal {
     margin: 1.25rem auto 2.5rem;
     padding: 0 1rem;
@@ -253,21 +361,7 @@ body {
     align-items: center;
   }
 
-  .main-nav a{
+  .main-nav a {
     padding: 0.5rem 0.9rem;
-  }
-
-  .columna-derecha {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-
-  .card {
-    padding: 1.35rem;
-    border-radius: 14px;
-  }
-
-  .card h2 {
-    font-size: 1.25rem;
   }
 }
