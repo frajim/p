@@ -1,6 +1,4 @@
-/* =========================================
-   1. VARIABLES Y RESET BASE
-   ========================================= */
+
 :root {
   --color-primario: #0B2545;
   --color-secundario: #134074;
@@ -33,9 +31,10 @@ body {
   overflow-x: hidden;
 }
 
-/* =========================================
-   2. SELECTORES ORDENADOS ALFABÉTICAMENTE
-   ========================================= */
+
+
+
+
 .banner-acciones {
   display: flex;
   flex-wrap: wrap;
@@ -273,9 +272,6 @@ body {
   margin-bottom: 0.85rem;
 }
 
-/* =========================================
-   3. MEDIA QUERIES (Orden de cascada)
-   ========================================= */
 @media (hover: hover) {
   .btn-wa:hover {
     background-color: rgba(255, 255, 255, 0.25);
@@ -287,6 +283,13 @@ body {
     color: var(--color-primario);
   }
 }
+
+
+
+
+
+
+
 
 /* 1150px o menos (Portátil pequeño / Tablet horizontal) */
 @media (max-width: 1150px) {
