@@ -213,6 +213,9 @@ body {
     gap: 0.4rem;
   }
 
+  .main-nav a{
+        padding-left: 0;
+  }
   .contenedor-principal {
     grid-template-columns: 1fr;
     grid-template-areas:
@@ -234,6 +237,8 @@ body {
   .card {
     scroll-margin-top: 20px;
   }
+
+
 }
 
 /* 720px o menos (Móvil) — Se acumula con lo de 1150px y 900px */
@@ -242,6 +247,14 @@ body {
     margin: 1.25rem auto 2.5rem;
     padding: 0 1rem;
     gap: 1.25rem;
+  }
+
+  .header-inner {
+    align-items: center;
+  }
+
+  .main-nav a{
+    padding: 0.5rem 0.9rem;
   }
 
   .columna-derecha {
