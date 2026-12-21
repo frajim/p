@@ -1,4 +1,6 @@
-
+/* ========================
+   1. VARIABLES Y BASE
+   ======================== */
 :root {
   --color-primario: #0B2545;
   --color-secundario: #134074;
@@ -32,8 +34,219 @@ body {
 }
 
 
+/* ========================
+   2. HEADER Y NAVEGACIÓN
+   ======================== */
+.site-header {
+  background-color: var(--color-secundario);
+  color: #FFFFFF;
+  border-bottom: 4px solid var(--color-celeste);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.22);
+}
+
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+#titulopag {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #FFFFFF;
+  padding-left: 0.9rem;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.main-nav a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.99rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 10px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+}
+
+.main-nav a:active {
+  background-color: var(--color-celeste);
+  color: var(--color-primario);
+}
 
 
+/* ========================
+   3. LAYOUT Y TARJETAS
+   ======================== */
+.contenedor-principal {
+  max-width: 1400px;
+  margin: 2rem auto 3rem;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-areas: "izquierda derecha";
+  grid-template-columns: minmax(0, 9fr) minmax(350px, 3fr);
+  gap: 2rem;
+  align-items: start;
+  background-color: var(--color-fondo);
+}
+
+.columna-izquierda {
+  grid-area: izquierda;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.columna-derecha {
+  grid-area: derecha;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  min-width: 0;
+}
+
+.card {
+  background: var(--color-tarjeta);
+  border-radius: var(--radio);
+  padding: 1.85rem;
+  border: 1px solid var(--color-borde);
+  scroll-margin-top: 95px;
+}
+
+.card h2,
+.cardig h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-primario);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.card h2::before {
+  content: "";
+  width: 6px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, var(--color-celeste), var(--color-acento));
+  flex-shrink: 0;
+}
+
+.card-contacto,
+.card-escuela {
+  background: linear-gradient(165deg, var(--color-primario) 0%, var(--color-secundario) 100%);
+  color: #FFFFFF;
+  border: 2px solid var(--color-celeste);
+}
+
+.card-contacto h2 {
+  color: #FFFFFF;
+}
+
+/* Quiénes somos */
+.contenido-texto p {
+  font-size: 1.06rem;
+  margin-bottom: 1rem;
+  color: var(--color-texto);
+  text-align: justify;
+}
+
+.contenido-texto p:last-child {
+  margin-bottom: 0;
+}
+
+.quienes-flex {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.texto-bloque {
+  flex: 1;
+}
+
+.foto-quienes-somos {
+  width: 280px;
+  max-width: 40%;
+  height: auto;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* Dónde estamos */
+.ubicacion-texto {
+  font-weight: 700;
+  color: var(--color-secundario);
+  margin-bottom: 0.85rem;
+}
+
+#donde-estamos iframe {
+  width: 100%;
+  height: 360px;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Horarios y Redes (barra lateral) */
+.titulo-horarios {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-acento);
+  margin-bottom: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.divisor-escuela {
+  border: 0;
+  height: 1.2px;
+  background: rgba(140, 208, 245, 0.35);
+  margin: 1.15rem 0;
+}
+
+.ig-subtitulo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-celeste);
+  margin-bottom: 1rem;
+}
+
+/* Contacto y botones */
+.contacto-contenido {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.contacto-contenido p {
+  font-size: 1.04rem;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 55ch;
+}
 
 .banner-acciones {
   display: flex;
@@ -71,128 +284,7 @@ body {
   background-color: rgba(255, 255, 255, 0.25);
 }
 
-.card {
-  background: var(--color-tarjeta);
-  border-radius: var(--radio);
-  padding: 1.85rem;
-  border: 1px solid var(--color-borde);
-  scroll-margin-top: 95px;
-}
-
-.card h2,
-.cardig h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: var(--color-primario);
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.card h2::before {
-  content: "";
-  width: 6px;
-  height: 24px;
-  border-radius: 4px;
-  background: linear-gradient(180deg, var(--color-celeste), var(--color-acento));
-  flex-shrink: 0;
-}
-
-.card-contacto {
-  background: linear-gradient(165deg, var(--color-primario) 0%, var(--color-secundario) 100%);
-  color: #FFFFFF;
-  border: 2px solid var(--color-celeste);
-}
-
-.card-contacto h2 {
-  color: #FFFFFF;
-}
-
-.card-escuela {
-  background: linear-gradient(165deg, var(--color-primario) 0%, var(--color-secundario) 100%);
-  color: #FFFFFF;
-  border: 2px solid var(--color-celeste);
-}
-
-.columna-derecha {
-  grid-area: derecha;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  min-width: 0;
-}
-
-.columna-izquierda {
-  grid-area: izquierda;
-  display: flex;
-  flex-direction: column;
-  gap: 1.75rem;
-  min-width: 0;
-}
-
-.contacto-contenido {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
-.contacto-contenido p {
-  font-size: 1.04rem;
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 55ch;
-}
-
-.contenedor-principal {
-  max-width: 1400px;
-  margin: 2rem auto 3rem;
-  padding: 0 1.5rem;
-  display: grid;
-  grid-template-areas: "izquierda derecha";
-  grid-template-columns: minmax(0, 9fr) minmax(350px, 3fr);
-  gap: 2rem;
-  align-items: start;
-    background-color: var(--color-fondo);
-}
-
-.contenido-texto p {
-  font-size: 1.06rem;
-  margin-bottom: 1rem;
-  color: var(--color-texto);
-  text-align: justify;
-}
-
-.contenido-texto p:last-child {
-  margin-bottom: 0;
-}
-
-.divisor-escuela {
-  border: 0;
-  height: 1.2px;
-  background: rgba(140, 208, 245, 0.35);
-  margin: 1.15rem 0;
-}
-
-#donde-estamos iframe {
-  width: 100%;
-  height: 360px;
-  border-radius: 12px;
-  display: block;
-}
-
-.header-inner {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0.9rem 1.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
-}
-
+/* Huecos temporales */
 .hueco-contenido {
   min-height: 220px;
   width: 100%;
@@ -203,86 +295,104 @@ body {
   width: 100%;
 }
 
-.ig-subtitulo {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--color-celeste);
-  margin-bottom: 1rem;
+
+/* ========================
+   4. TABLAS (TARIFAS Y HORARIOS)
+   ======================== */
+.tabla-responsive {
+  width: 100%;
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+  overflow-x: auto;
 }
 
-.main-nav {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.tabla-tarifas {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 480px;
+  font-size: 0.98rem;
 }
 
-.main-nav a {
+.tabla-tarifas thead {
+  background-color: var(--color-primario);
   color: #FFFFFF;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.99rem;
-  padding: 0.5rem 0.9rem;
-  border-radius: 10px;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  border-bottom: 3px solid var(--color-celeste);
+}
+
+.tabla-tarifas th,
+.tabla-tarifas td {
+  padding: 0.95rem 1.1rem;
+  text-align: left;
+}
+
+.tabla-tarifas th {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
-.main-nav a:active {
-  background-color: var(--color-celeste);
-  color: var(--color-primario);
+.tabla-tarifas tbody tr {
+  border-bottom: 1px solid var(--color-borde);
+  transition: background-color 0.2s ease;
 }
 
-.site-header {
-  background-color: var(--color-secundario);
-  color: #FFFFFF;
-  border-bottom: 4px solid var(--color-celeste);
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  box-shadow: 0 6px 20px rgba(11, 37, 69, 0.22);
-}
-
-.titulo-horarios {
+.tabla-tarifas td.precio {
+  text-align: right;
+  white-space: nowrap;
   font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
   font-size: 1.05rem;
+  color: var(--color-secundario);
+}
+
+.tabla-horarios-wrap {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(140, 208, 245, 0.35);
+  overflow: hidden;
+}
+
+.tabla-horarios {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabla-horarios thead {
+  background-color: rgba(255, 255, 255, 0.12);
+  border-bottom: 2px solid var(--color-celeste);
+}
+
+.tabla-horarios th,
+.tabla-horarios td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  color: #FFFFFF;
+}
+
+.tabla-horarios th {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-celeste);
+}
+
+.tabla-horarios tbody tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.tabla-horarios td.hora {
+  font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   color: var(--color-acento);
-  margin-bottom: 0.85rem;
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
+  white-space: nowrap;
 }
 
-#titulopag {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.45rem;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  color: #FFFFFF;
-  padding-left: 0.9rem;
-}
 
-.ubicacion-texto {
-  font-weight: 700;
-  color: var(--color-secundario);
-  margin-bottom: 0.85rem;
-}
-
-@media (hover: hover) {
-  .btn-wa:hover {
-    background-color: rgba(255, 255, 255, 0.25);
-    transform: translateY(-2px);
-  }
-
-  .main-nav a:hover {
-    background-color: var(--color-celeste);
-    color: var(--color-primario);
-    transform: scale(1.03);
-  }
-}
+/* ========================
+   5. MENÚ FLOTANTE
+   ======================== */
 .menu-flotante {
   position: fixed;
   bottom: 20px;
@@ -308,7 +418,6 @@ body {
   animation: pelotabotando 5s linear infinite;
 }
 
-/* Ocultos por defecto */
 .opciones-flotantes {
   display: flex;
   flex-direction: column;
@@ -317,11 +426,10 @@ body {
   opacity: 0;
   visibility: hidden;
   transform: translateY(15px);
-  pointer-events: none; 
+  pointer-events: none;
   transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
 }
 
-/* Al pasar el ratón por la pelota o por los botones, se despliegan */
 .menu-flotante:hover .opciones-flotantes {
   opacity: 1;
   visibility: visible;
@@ -329,8 +437,6 @@ body {
   pointer-events: auto;
 }
 
-
-/* Estilo de cada botón */
 .opcion-btn {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.9rem;
@@ -340,10 +446,6 @@ body {
   border-radius: 999px;
   white-space: nowrap;
   transition: transform 0.15s ease;
-}
-
-.opcion-btn:hover {
-  transform: scale(1.05);
 }
 
 .btn-whatsapp {
@@ -359,6 +461,36 @@ body {
 .btn-arriba {
   background-color: var(--color-secundario);
   color: #FFFFFF;
+}
+
+@keyframes pelotabotando {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* ========================
+   6. RESPONSIVE (@media)
+   ======================== */
+@media (hover: hover) {
+  .btn-wa:hover {
+    background-color: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+  }
+
+  .main-nav a:hover {
+    background-color: var(--color-celeste);
+    color: var(--color-primario);
+    transform: scale(1.03);
+  }
+
+  .opcion-btn:hover {
+    transform: scale(1.05);
+  }
 }
 
 /* 1150px o menos (Portátil pequeño / Tablet horizontal) */
@@ -399,16 +531,20 @@ body {
     font-size: 1.8rem;
     text-align: center;
   }
+
+  .foto-quienes-somos {
+    display: none;
+  }
 }
 
-/* 900px o menos (Tablet vertical) — Se acumula con lo de 1150px */
+/* 900px o menos (Tablet vertical) */
 @media (max-width: 900px) {
   .card {
     scroll-margin-top: 20px;
   }
 }
 
-/* 720px o menos (Móvil) — Se acumula con lo de 1150px y 900px */
+/* 720px o menos (Móvil) */
 @media (max-width: 720px) {
   .card {
     padding: 1.35rem;
@@ -438,14 +574,3 @@ body {
     padding: 0.5rem 0.9rem;
   }
 }
-
-
-@keyframes pelotabotando {
-  from{
-    transform: rotate(0deg) ;
-  }
-  to{
-    transform: rotate(360deg) ;
-  }
-}
-

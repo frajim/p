@@ -25,9 +25,10 @@
 
   <main class="contenedor-principal">
     <div class="columna-izquierda">
-      <section id="quienes-somos" class="card">
-        <h2>Quiénes somos</h2>
-        <div class="contenido-texto">
+    <section id="quienes-somos" class="card">
+      <h2>Quiénes somos</h2>
+      <div class="contenido-texto quienes-flex">
+        <div class="texto-bloque">
           <p>
             Somos una escuela de pádel abierta a todos los niveles y edades. Impartimos clases para niños desde <strong>X años</strong>, adaptando cada entrenamiento tanto a quienes cogen una pala por primera vez como a jugadores con experiencia que quieren perfeccionar su técnica y táctica en pista.
           </p>
@@ -35,7 +36,10 @@
             Contamos con el respaldo oficial de <strong>Adidas</strong> y <strong>Team Deportes Ibáñez</strong>, lo que nos permite trabajar con material de primera calidad y ofrecer un entorno deportivo cercano, dinámico y profesional.
           </p>
         </div>
-      </section>
+
+        <img src="foto.png" alt="Escuela de pádel" class="foto-quienes-somos" />
+      </div>
+    </section>
 
       <section id="equipos" class="card">
         <h2>Equipos</h2>
@@ -48,7 +52,38 @@
 
       <section id="tarifas" class="card">
         <h2>Tarifas</h2>
-        <div class="hueco-contenido"></div>
+        <div class="tabla-responsive">
+          <table class="tabla-tarifas">
+            <thead>
+              <tr>
+                <th>Modalidad</th>
+                <th>Frecuencia</th>
+                <th>Duración</th>
+                <th>Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Bono Individual (1 persona)</strong></td>
+                <td>4 clases</td>
+                <td>1 h</td>
+                <td class="precio">80 €</td>
+              </tr>
+              <tr>
+                <td><strong>Bono Dúo (2 personas)</strong></td>
+                <td>4 clases</td>
+                <td>1 h</td>
+                <td class="precio">160 €</td>
+              </tr>
+              <tr class="fila-destacada">
+                <td><strong>Clases en Grupo</strong></td>
+                <td>1 clase</td>
+                <td>1 h 30 min</td>
+                <td class="precio">25 €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="donde-estamos" class="card">
@@ -80,7 +115,26 @@
       <div class="card card-escuela">
         <h3 class="titulo-horarios">Horarios Escuela</h3>
         <hr class="divisor-escuela" />
-        <div class="hueco-horarios"></div>
+        <div class="tabla-horarios-wrap">
+          <table class="tabla-horarios">
+            <thead>
+              <tr>
+                <th>Turno</th>
+                <th>Horario</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Mañanas</strong></td>
+                <td class="hora">09:30 - 13:30</td>
+              </tr>
+              <tr>
+                <td><strong>Tardes</strong></td>
+                <td class="hora">16:30 - 21:30</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card cardig">
